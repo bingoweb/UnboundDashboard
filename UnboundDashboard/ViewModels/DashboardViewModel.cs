@@ -167,9 +167,33 @@ namespace UnboundDashboard.ViewModels
             WarmupCommand = new RelayCommand(async () => await ExecuteCommandAsync("docker exec unbound sh -c 'for d in google.com youtube.com apple.com facebook.com netflix.com microsoft.com whatsapp.net instagram.com x.com; do dig +short @127.0.0.1 $d >/dev/null; done'"));
             
             // Temizleme: '.' kök zonunu silmek, hiyerarşik olarak tüm internet önbelleğini sıfırlar
-            FlushCommand = new RelayCommand(async () => await ExecuteCommandAsync("docker exec unbound unbound-control flush_zone ."));
+            FlushCommand = new RelayCommand(async () =>
+            {
+                var result = MessageBox.Show(
+                    "DNS önbelleğini temizlemek istediğinize emin misiniz? Bu işlem, hafızadaki tüm kayıtları siler ve sistemin tekrar önbellek oluşturmasına neden olur.",
+                    "Önbelleği Temizle",
+                    MessageBoxButton.YesNo,
+                    MessageBoxImage.Warning);
+
+                if (result == MessageBoxResult.Yes)
+                {
+                    await ExecuteCommandAsync("docker exec unbound unbound-control flush_zone .");
+                }
+            });
             
-            RestartCommand = new RelayCommand(async () => await ExecuteCommandAsync("docker restart unbound"));
+            RestartCommand = new RelayCommand(async () =>
+            {
+                var result = MessageBox.Show(
+                    "Unbound servisini yeniden başlatmak istediğinize emin misiniz? Bu işlem sırasında kısa bir süreliğine DNS kesintisi yaşanabilir.",
+                    "Servisi Yeniden Başlat",
+                    MessageBoxButton.YesNo,
+                    MessageBoxImage.Warning);
+
+                if (result == MessageBoxResult.Yes)
+                {
+                    await ExecuteCommandAsync("docker restart unbound");
+                }
+            });
             
             SpeedTestCommand = new RelayCommand(async () => await ExecuteCommandAsync("dig @127.0.0.1 google.com"));
 

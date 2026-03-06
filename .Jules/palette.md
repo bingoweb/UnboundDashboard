@@ -1,3 +1,3 @@
-## 2024-05-22 - [WPF Accessibility: Unlabeled Inputs]
-**Learning:** WPF TextBoxes and PasswordBoxes do not automatically associate with nearby TextBlocks acting as labels. Screen readers will read "TextBox" without context, making login forms inaccessible.
-**Action:** Always add `AutomationProperties.Name` to input controls and icon-only buttons if they are not explicitly labeled by `AutomationProperties.LabeledBy`.
+## 2024-05-31 - [Destructive Action Dialogs & Button A11y]
+**Learning:** Screen readers often misinterpret buttons with complex layouts (like nested StackPanels with icons) or emojis. Also, destructive actions without explicit user confirmation dialogs pose a significant risk to usability, leading to accidental interruptions or data loss.
+**Action:** Implemented `MessageBox.Show` dialogs in commands to require user confirmation for actions that disrupt the system. Ensured that `AutomationProperties.Name` is consistently added to buttons containing mixed content (icons, texts, emojis) for an accessible and clear screen reader experience.
