@@ -167,9 +167,23 @@ namespace UnboundDashboard.ViewModels
             WarmupCommand = new RelayCommand(async () => await ExecuteCommandAsync("docker exec unbound sh -c 'for d in google.com youtube.com apple.com facebook.com netflix.com microsoft.com whatsapp.net instagram.com x.com; do dig +short @127.0.0.1 $d >/dev/null; done'"));
             
             // Temizleme: '.' kök zonunu silmek, hiyerarşik olarak tüm internet önbelleğini sıfırlar
-            FlushCommand = new RelayCommand(async () => await ExecuteCommandAsync("docker exec unbound unbound-control flush_zone ."));
+            FlushCommand = new RelayCommand(async () =>
+            {
+                var result = MessageBox.Show("Tüm DNS önbelleğini (cache) temizlemek istediğinize emin misiniz? Bu işlem mevcut tüm hızlı yanıtları silecek ve sitelerin ilk açılış sürelerini geçici olarak artıracaktır.", "Önbellek Temizleme Onayı", MessageBoxButton.YesNo, MessageBoxImage.Warning);
+                if (result == MessageBoxResult.Yes)
+                {
+                    await ExecuteCommandAsync("docker exec unbound unbound-control flush_zone .");
+                }
+            });
             
-            RestartCommand = new RelayCommand(async () => await ExecuteCommandAsync("docker restart unbound"));
+            RestartCommand = new RelayCommand(async () =>
+            {
+                var result = MessageBox.Show("Unbound DNS servisini yeniden başlatmak istediğinize emin misiniz? Bu işlem sırasında ağınızda kısa süreli bir DNS kesintisi yaşanabilir.", "Servis Yeniden Başlatma Onayı", MessageBoxButton.YesNo, MessageBoxImage.Warning);
+                if (result == MessageBoxResult.Yes)
+                {
+                    await ExecuteCommandAsync("docker restart unbound");
+                }
+            });
             
             SpeedTestCommand = new RelayCommand(async () => await ExecuteCommandAsync("dig @127.0.0.1 google.com"));
 
