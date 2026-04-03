@@ -1,3 +1,7 @@
-## 2024-05-22 - [WPF Accessibility: Unlabeled Inputs]
-**Learning:** WPF TextBoxes and PasswordBoxes do not automatically associate with nearby TextBlocks acting as labels. Screen readers will read "TextBox" without context, making login forms inaccessible.
-**Action:** Always add `AutomationProperties.Name` to input controls and icon-only buttons if they are not explicitly labeled by `AutomationProperties.LabeledBy`.
+## 2025-02-14 - Network-Disruptive Action Confirmations
+**Learning:** We observed that destructive actions within the dashboard, specifically commands that disrupt network connectivity or alter fundamental DNS functionality (like `FlushCommand` and `RestartCommand`), were firing immediately without user confirmation. This was identified as a critical UX vulnerability, as accidental clicks could result in unintended, widespread network outages for the user's infrastructure.
+**Action:** Implemented `MessageBox.Show` confirmation prompts for all commands that interact destructively with the underlying network topology. This ensures users deliberately confirm their intent before executing potentially disruptive operations. This pattern should be applied to any future commands with similar side effects.
+
+## 2025-02-14 - Accessibility for Complex/Icon-Only Buttons
+**Learning:** Action buttons containing multiple complex UI elements (like `StackPanel` enclosing `Path` and `TextBlock` with emojis/icons) or missing explicit textual context are poorly announced by screen readers, degrading accessibility.
+**Action:** Enforced the addition of explicit `AutomationProperties.Name` attributes to these types of buttons (e.g., `WarmupCommand`, `TestConnection`) to provide clear, actionable descriptions for screen readers, aligning with the project's accessibility standards.
