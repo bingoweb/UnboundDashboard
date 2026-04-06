@@ -209,7 +209,8 @@
                 <Button Grid.Column="0" Content="🔍 Bağlantıyı Test Et"
                         Click="OnTestConnection"
                         FontWeight="Bold" FontSize="12" Foreground="White"
-                        Padding="0,14" Cursor="Hand">
+                        Padding="0,14" Cursor="Hand"
+                        AutomationProperties.Name="Bağlantıyı Test Et">
                     <Button.Template>
                         <ControlTemplate TargetType="Button">
                             <Border x:Name="bd" CornerRadius="10" Padding="{TemplateBinding Padding}"
@@ -238,7 +239,8 @@
                 <Button Grid.Column="2" Content="⚡ Kaydet ve Bağlan"
                         Click="OnSaveConnect"
                         FontWeight="Bold" FontSize="12" Foreground="White"
-                        Padding="0,14" Cursor="Hand">
+                        Padding="0,14" Cursor="Hand"
+                        AutomationProperties.Name="Kaydet ve Bağlan">
                     <Button.Template>
                         <ControlTemplate TargetType="Button">
                             <Border x:Name="bd" CornerRadius="10" Padding="{TemplateBinding Padding}"
