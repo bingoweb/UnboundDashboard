@@ -208,6 +208,7 @@
                 <!-- Test Connection -->
                 <Button Grid.Column="0" Content="🔍 Bağlantıyı Test Et"
                         Click="OnTestConnection"
+                        AutomationProperties.Name="Bağlantıyı Test Et"
                         FontWeight="Bold" FontSize="12" Foreground="White"
                         Padding="0,14" Cursor="Hand">
                     <Button.Template>
@@ -237,6 +238,7 @@
                 <!-- Save & Connect -->
                 <Button Grid.Column="2" Content="⚡ Kaydet ve Bağlan"
                         Click="OnSaveConnect"
+                        AutomationProperties.Name="Kaydet ve Bağlan"
                         FontWeight="Bold" FontSize="12" Foreground="White"
                         Padding="0,14" Cursor="Hand">
                     <Button.Template>
