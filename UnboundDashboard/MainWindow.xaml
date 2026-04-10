@@ -660,7 +660,7 @@
                     <SolidColorBrush Color="#08100c"/>
                 </Border.Background>
                 <UniformGrid Rows="1" Columns="4">
-                    <Button Command="{Binding WarmupCommand}"
+                    <Button Command="{Binding WarmupCommand}" AutomationProperties.Name="Önbellek Yükle"
                             Style="{StaticResource PillButton}" Margin="0,0,10,0"
                             ToolTip="Sık ziyaret edilen siteleri hafızaya yükleyerek hızlandırır"
                             Background="#0a120e" BorderBrush="#142e20" BorderThickness="1">
@@ -669,7 +669,7 @@
                             <TextBlock Text="ÖNBELLEK YÜKLE" FontWeight="Bold" Foreground="#10b981"/>
                         </StackPanel>
                     </Button>
-                    <Button Command="{Binding FlushCommand}"
+                    <Button Command="{Binding FlushCommand}" AutomationProperties.Name="Temizlik"
                             Style="{StaticResource PillButton}" Margin="0,0,10,0"
                             ToolTip="DNS önbelleğini temizler ve istatistikleri sıfırlar"
                             Background="#0a120e" BorderBrush="#142e20" BorderThickness="1">
@@ -678,7 +678,7 @@
                             <TextBlock Text="TEMİZLİK" FontWeight="Bold" Foreground="#f59e0b"/>
                         </StackPanel>
                     </Button>
-                    <Button Command="{Binding RestartCommand}"
+                    <Button Command="{Binding RestartCommand}" AutomationProperties.Name="Yeniden Başlat"
                             Style="{StaticResource PillButton}" Margin="0,0,10,0"
                             ToolTip="Unbound DNS servisini yeniden başlatır"
                             Background="#0a120e" BorderBrush="#142e20" BorderThickness="1">
@@ -687,7 +687,7 @@
                             <TextBlock Text="YENİDEN BAŞLAT" FontWeight="Bold" Foreground="#10b981"/>
                         </StackPanel>
                     </Button>
-                    <Button Command="{Binding SpeedTestCommand}"
+                    <Button Command="{Binding SpeedTestCommand}" AutomationProperties.Name="Hız Testi"
                             Style="{StaticResource PillButton}"
                             ToolTip="Google DNS sunucusuyla yanıt süresini test eder"
                             Background="#0a120e" BorderBrush="#142e20" BorderThickness="1">
