@@ -662,6 +662,7 @@
                 <UniformGrid Rows="1" Columns="4">
                     <Button Command="{Binding WarmupCommand}"
                             Style="{StaticResource PillButton}" Margin="0,0,10,0"
+                            AutomationProperties.Name="ÖNBELLEK YÜKLE"
                             ToolTip="Sık ziyaret edilen siteleri hafızaya yükleyerek hızlandırır"
                             Background="#0a120e" BorderBrush="#142e20" BorderThickness="1">
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
@@ -671,6 +672,7 @@
                     </Button>
                     <Button Command="{Binding FlushCommand}"
                             Style="{StaticResource PillButton}" Margin="0,0,10,0"
+                            AutomationProperties.Name="TEMİZLİK"
                             ToolTip="DNS önbelleğini temizler ve istatistikleri sıfırlar"
                             Background="#0a120e" BorderBrush="#142e20" BorderThickness="1">
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
@@ -680,6 +682,7 @@
                     </Button>
                     <Button Command="{Binding RestartCommand}"
                             Style="{StaticResource PillButton}" Margin="0,0,10,0"
+                            AutomationProperties.Name="YENİDEN BAŞLAT"
                             ToolTip="Unbound DNS servisini yeniden başlatır"
                             Background="#0a120e" BorderBrush="#142e20" BorderThickness="1">
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
@@ -689,6 +692,7 @@
                     </Button>
                     <Button Command="{Binding SpeedTestCommand}"
                             Style="{StaticResource PillButton}"
+                            AutomationProperties.Name="HIZ TESTİ"
                             ToolTip="Google DNS sunucusuyla yanıt süresini test eder"
                             Background="#0a120e" BorderBrush="#142e20" BorderThickness="1">
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
