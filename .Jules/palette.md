@@ -1,3 +1,3 @@
-## 2024-05-22 - [WPF Accessibility: Unlabeled Inputs]
-**Learning:** WPF TextBoxes and PasswordBoxes do not automatically associate with nearby TextBlocks acting as labels. Screen readers will read "TextBox" without context, making login forms inaccessible.
-**Action:** Always add `AutomationProperties.Name` to input controls and icon-only buttons if they are not explicitly labeled by `AutomationProperties.LabeledBy`.
+## 2024-03-24 - Destructive Action Confirmations
+**Learning:** Destructive or disruptive actions in the UI (like flushing DNS cache or restarting the server) can cause unintended interruptions. They should always have a confirmation dialog.
+**Action:** Always wrap destructive or disruptive `ICommand` actions in the ViewModel with a confirmation prompt (e.g., `MessageBox.Show(..., MessageBoxButton.YesNo)`) before executing the backend command.
