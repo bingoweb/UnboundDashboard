@@ -661,6 +661,7 @@
                 </Border.Background>
                 <UniformGrid Rows="1" Columns="4">
                     <Button Command="{Binding WarmupCommand}"
+                            AutomationProperties.Name="ÖNBELLEK YÜKLE"
                             Style="{StaticResource PillButton}" Margin="0,0,10,0"
                             ToolTip="Sık ziyaret edilen siteleri hafızaya yükleyerek hızlandırır"
                             Background="#0a120e" BorderBrush="#142e20" BorderThickness="1">
@@ -670,6 +671,7 @@
                         </StackPanel>
                     </Button>
                     <Button Command="{Binding FlushCommand}"
+                            AutomationProperties.Name="TEMİZLİK"
                             Style="{StaticResource PillButton}" Margin="0,0,10,0"
                             ToolTip="DNS önbelleğini temizler ve istatistikleri sıfırlar"
                             Background="#0a120e" BorderBrush="#142e20" BorderThickness="1">
@@ -679,6 +681,7 @@
                         </StackPanel>
                     </Button>
                     <Button Command="{Binding RestartCommand}"
+                            AutomationProperties.Name="YENİDEN BAŞLAT"
                             Style="{StaticResource PillButton}" Margin="0,0,10,0"
                             ToolTip="Unbound DNS servisini yeniden başlatır"
                             Background="#0a120e" BorderBrush="#142e20" BorderThickness="1">
@@ -688,6 +691,7 @@
                         </StackPanel>
                     </Button>
                     <Button Command="{Binding SpeedTestCommand}"
+                            AutomationProperties.Name="HIZ TESTİ"
                             Style="{StaticResource PillButton}"
                             ToolTip="Google DNS sunucusuyla yanıt süresini test eder"
                             Background="#0a120e" BorderBrush="#142e20" BorderThickness="1">
