@@ -206,7 +206,7 @@
                 </Grid.ColumnDefinitions>
 
                 <!-- Test Connection -->
-                <Button Grid.Column="0" Content="🔍 Bağlantıyı Test Et"
+                <Button Grid.Column="0" Content="🔍 Bağlantıyı Test Et" AutomationProperties.Name="Bağlantıyı Test Et"
                         Click="OnTestConnection"
                         FontWeight="Bold" FontSize="12" Foreground="White"
                         Padding="0,14" Cursor="Hand">
@@ -235,7 +235,7 @@
                 </Button>
 
                 <!-- Save & Connect -->
-                <Button Grid.Column="2" Content="⚡ Kaydet ve Bağlan"
+                <Button Grid.Column="2" Content="⚡ Kaydet ve Bağlan" AutomationProperties.Name="Kaydet ve Bağlan"
                         Click="OnSaveConnect"
                         FontWeight="Bold" FontSize="12" Foreground="White"
                         Padding="0,14" Cursor="Hand">
