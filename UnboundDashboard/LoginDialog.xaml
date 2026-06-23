@@ -131,7 +131,7 @@
                 </StackPanel>
                 <Button Content="✕" HorizontalAlignment="Right" VerticalAlignment="Top"
                         Background="Transparent" Foreground="#64748b" BorderThickness="0"
-                        FontSize="16" Cursor="Hand" Click="OnCancel" Padding="4"
+                        FontSize="16" Cursor="Hand" IsCancel="True" Click="OnCancel" Padding="4"
                         AutomationProperties.Name="Kapat"/>
             </Grid>
 
@@ -207,7 +207,7 @@
 
                 <!-- Test Connection -->
                 <Button Grid.Column="0" Content="🔍 Bağlantıyı Test Et"
-                        Click="OnTestConnection"
+                        Click="OnTestConnection" AutomationProperties.Name="Bağlantıyı Test Et"
                         FontWeight="Bold" FontSize="12" Foreground="White"
                         Padding="0,14" Cursor="Hand">
                     <Button.Template>
@@ -236,7 +236,7 @@
 
                 <!-- Save & Connect -->
                 <Button Grid.Column="2" Content="⚡ Kaydet ve Bağlan"
-                        Click="OnSaveConnect"
+                        IsDefault="True" Click="OnSaveConnect" AutomationProperties.Name="Kaydet ve Bağlan"
                         FontWeight="Bold" FontSize="12" Foreground="White"
                         Padding="0,14" Cursor="Hand">
                     <Button.Template>
