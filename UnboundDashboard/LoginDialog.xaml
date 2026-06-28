@@ -129,7 +129,7 @@
                     </TextBlock>
                     <TextBlock Text="Sunucu bilgilerini girin" FontSize="11" Foreground="#64748b" Margin="0,4,0,0"/>
                 </StackPanel>
-                <Button Content="✕" HorizontalAlignment="Right" VerticalAlignment="Top"
+                <Button Content="✕" HorizontalAlignment="Right" VerticalAlignment="Top" IsCancel="True"
                         Background="Transparent" Foreground="#64748b" BorderThickness="0"
                         FontSize="16" Cursor="Hand" Click="OnCancel" Padding="4"
                         AutomationProperties.Name="Kapat"/>
@@ -235,7 +235,7 @@
                 </Button>
 
                 <!-- Save & Connect -->
-                <Button Grid.Column="2" Content="⚡ Kaydet ve Bağlan"
+                <Button Grid.Column="2" Content="⚡ Kaydet ve Bağlan" IsDefault="True"
                         Click="OnSaveConnect"
                         FontWeight="Bold" FontSize="12" Foreground="White"
                         Padding="0,14" Cursor="Hand">
