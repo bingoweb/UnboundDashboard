@@ -132,7 +132,7 @@
                 <Button Content="✕" HorizontalAlignment="Right" VerticalAlignment="Top"
                         Background="Transparent" Foreground="#64748b" BorderThickness="0"
                         FontSize="16" Cursor="Hand" Click="OnCancel" Padding="4"
-                        AutomationProperties.Name="Kapat"/>
+                        AutomationProperties.Name="Kapat" IsCancel="True"/>
             </Grid>
 
             <!-- Hostname -->
@@ -209,7 +209,8 @@
                 <Button Grid.Column="0" Content="🔍 Bağlantıyı Test Et"
                         Click="OnTestConnection"
                         FontWeight="Bold" FontSize="12" Foreground="White"
-                        Padding="0,14" Cursor="Hand">
+                        Padding="0,14" Cursor="Hand"
+                        AutomationProperties.Name="Bağlantıyı Test Et">
                     <Button.Template>
                         <ControlTemplate TargetType="Button">
                             <Border x:Name="bd" CornerRadius="10" Padding="{TemplateBinding Padding}"
@@ -238,7 +239,8 @@
                 <Button Grid.Column="2" Content="⚡ Kaydet ve Bağlan"
                         Click="OnSaveConnect"
                         FontWeight="Bold" FontSize="12" Foreground="White"
-                        Padding="0,14" Cursor="Hand">
+                        Padding="0,14" Cursor="Hand"
+                        AutomationProperties.Name="Kaydet ve Bağlan" IsDefault="True">
                     <Button.Template>
                         <ControlTemplate TargetType="Button">
                             <Border x:Name="bd" CornerRadius="10" Padding="{TemplateBinding Padding}"
