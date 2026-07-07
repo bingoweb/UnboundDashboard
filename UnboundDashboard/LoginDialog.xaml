@@ -132,7 +132,7 @@
                 <Button Content="✕" HorizontalAlignment="Right" VerticalAlignment="Top"
                         Background="Transparent" Foreground="#64748b" BorderThickness="0"
                         FontSize="16" Cursor="Hand" Click="OnCancel" Padding="4"
-                        AutomationProperties.Name="Kapat"/>
+                        IsCancel="True" AutomationProperties.Name="Kapat"/>
             </Grid>
 
             <!-- Hostname -->
@@ -236,7 +236,7 @@
 
                 <!-- Save & Connect -->
                 <Button Grid.Column="2" Content="⚡ Kaydet ve Bağlan"
-                        Click="OnSaveConnect"
+                        Click="OnSaveConnect" IsDefault="True"
                         FontWeight="Bold" FontSize="12" Foreground="White"
                         Padding="0,14" Cursor="Hand">
                     <Button.Template>
